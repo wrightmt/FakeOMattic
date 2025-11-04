@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FakeOMattic Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>FakeOMattic Settings</h1>
+      <p class="subtitle">Customize how test data is generated</p>
+    </header>
+
+    <main>
+      <!-- Phone Number Format Section -->
+      <section class="settings-section">
+        <h2>Phone Number Format</h2>
+        <p class="section-description">Choose how phone numbers should be formatted</p>
+
+        <div class="format-options">
+          <label class="radio-option">
+            <input type="radio" name="phoneFormat" value="(###) ###-####" checked>
+            <span class="radio-label">
+              <strong>(###) ###-####</strong>
+              <span class="example">Example: (555) 123-4567</span>
+            </span>
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="phoneFormat" value="###-###-####">
+            <span class="radio-label">
+              <strong>###-###-####</strong>
+              <span class="example">Example: 555-123-4567</span>
+            </span>
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="phoneFormat" value="###.###.####">
+            <span class="radio-label">
+              <strong>###.###.####</strong>
+              <span class="example">Example: 555.123.4567</span>
+            </span>
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="phoneFormat" value="+1 (###) ###-####">
+            <span class="radio-label">
+              <strong>+1 (###) ###-####</strong>
+              <span class="example">Example: +1 (555) 123-4567</span>
+            </span>
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="phoneFormat" value="+1-###-###-####">
+            <span class="radio-label">
+              <strong>+1-###-###-####</strong>
+              <span class="example">Example: +1-555-123-4567</span>
+            </span>
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="phoneFormat" value="##########">
+            <span class="radio-label">
+              <strong>##########</strong>
+              <span class="example">Example: 5551234567 (no formatting)</span>
+            </span>
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="phoneFormat" value="custom">
+            <span class="radio-label">
+              <strong>Custom Format</strong>
+              <span class="example">Define your own pattern using # for digits</span>
+            </span>
+          </label>
+
+          <div class="custom-format-input" id="customFormatContainer" style="display: none;">
+            <label for="customFormat">Custom Pattern:</label>
+            <input
+              type="text"
+              id="customFormat"
+              placeholder="e.g., +44 #### ######"
+              maxlength="30"
+            >
+            <small class="help-text">
+              Use # for digits. Example: "+44 #### ######" generates "+44 5551 234567"
+            </small>
+            <div id="customPreview" class="preview"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Future Settings Section (commented out for now) -->
+      <!--
+      <section class="settings-section">
+        <h2>Email Format</h2>
+        <p class="section-description">Customize email address generation</p>
+        <label class="checkbox-option">
+          <input type="checkbox" id="useCustomDomain">
+          <span>Use custom email domain</span>
+        </label>
+        <input type="text" id="customDomain" placeholder="@yourcompany.com" disabled>
+      </section>
+      -->
+
+      <!-- Save Button -->
+      <div class="actions">
+        <button id="saveBtn" class="btn-primary">Save Settings</button>
+        <button id="resetBtn" class="btn-secondary">Reset to Defaults</button>
+      </div>
+
+      <!-- Status Message -->
+      <div id="status" class="status hidden">
+        <span class="status-icon">✓</span>
+        <span class="status-text">Settings saved successfully!</span>
+      </div>
+    </main>
+
+    <footer>
+      <p><strong>FakeOMattic</strong> v1.0.0</p>
+      <p style="margin-top: 8px;">Created by <strong>Matt Wright</strong></p>
+      <p style="margin-top: 4px; font-size: 12px; opacity: 0.7;">Built with assistance from Claude AI</p>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Build/Package files
+*.zip
+fakeomatic-*.zip
+
+# Development files
+create_icons.py
+test-form.html
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Node modules (if you add any build tools later)
+node_modules/
